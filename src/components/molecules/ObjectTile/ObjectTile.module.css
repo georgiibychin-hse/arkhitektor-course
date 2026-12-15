@@ -1,0 +1,54 @@
+/* 12 + 24 + 8 + 14 + 8 + 16 + 12 = 94 → в Figma 96 (строка подписи 16, значок с полем 1) */
+.tile {
+  flex: 1;
+  min-width: 0;
+  height: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  padding: var(--space-12);
+  border-radius: var(--radius-12);
+  background: var(--color-white);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  cursor: grab;
+  touch-action: none;
+  transition: box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.tile:hover {
+  box-shadow: inset 0 0 0 1px var(--color-dark);
+}
+
+.tile:focus-visible {
+  outline: 2px solid var(--color-dark);
+  outline-offset: 2px;
+}
+
+.icon {
+  width: 36px;
+  height: 24px;
+  border-radius: var(--radius-4);
+  background: var(--color-dark);
+}
+
+.name {
+  color: var(--color-ink);
+}
+
+.status {
+  color: var(--color-muted);
+}
+
+.placed {
+  background: var(--color-surface-soft);
+}
+
+.placed .status {
+  color: var(--color-success);
+}
+
+.dragging {
+  opacity: 0.5;
+}

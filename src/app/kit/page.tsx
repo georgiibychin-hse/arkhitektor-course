@@ -6,6 +6,9 @@ import { Radio } from "@/components/atoms/Radio/Radio";
 import { AnswerOption } from "@/components/molecules/AnswerOption/AnswerOption";
 import { BlockHeader } from "@/components/molecules/BlockHeader/BlockHeader";
 import { CheckedItem } from "@/components/molecules/CheckedItem/CheckedItem";
+import { ConditionCheck } from "@/components/molecules/ConditionCheck/ConditionCheck";
+import { ObjectNote } from "@/components/molecules/ObjectNote/ObjectNote";
+import { ObjectTile } from "@/components/molecules/ObjectTile/ObjectTile";
 import { DragLabel } from "@/components/molecules/DragLabel/DragLabel";
 import { Feedback } from "@/components/molecules/Feedback/Feedback";
 import { LabelSlot } from "@/components/molecules/LabelSlot/LabelSlot";
@@ -440,6 +443,30 @@ export default function KitPage() {
             <ul style={{ margin: 0, padding: 0, width: 496 }}>
               <CheckedItem>Площадка у дороги: во дворе будет шумно</CheckedItem>
             </ul>
+          </div>
+        </div>
+
+        <div className={styles.component}>
+          <div className={styles.componentHeader}>
+            <h3 className="t-h4">Конструктор: объект в панели, условие, сообщение у объекта</h3>
+            <p className="t-small">Figma «Объект в панели», «Условие» (○ / ✓ / ✕), «Сообщение у объекта» и «Как исправить»</p>
+          </div>
+          <div className={styles.componentRow}>
+            <div style={{ display: "flex", gap: 8, width: 248 }}>
+              <ObjectTile name="Дом" status="перетащи" />
+              <ObjectTile name="Двор" status="✓ стоит" placed />
+            </div>
+            <ul style={{ display: "flex", flexDirection: "column", gap: 8, margin: 0, padding: 0 }}>
+              <ConditionCheck state="pending">Вид на реку из гостиных</ConditionCheck>
+              <ConditionCheck state="ok">Парковка не во дворе</ConditionCheck>
+              <ConditionCheck state="fail">Тихий двор</ConditionCheck>
+            </ul>
+            <ObjectNote type="problem" title="Площадка у дороги">
+              Во дворе будет шумно. Попробуй закрыть ее домом
+            </ObjectNote>
+            <ObjectNote type="fix" title="Как исправить">
+              Перенеси двор за дом, к Волге: дом закроет его от шума улицы
+            </ObjectNote>
           </div>
         </div>
       </section>
