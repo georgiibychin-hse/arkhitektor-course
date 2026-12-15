@@ -5,7 +5,9 @@ import { Note } from "@/components/atoms/Note/Note";
 import { Radio } from "@/components/atoms/Radio/Radio";
 import { AnswerOption } from "@/components/molecules/AnswerOption/AnswerOption";
 import { BlockHeader } from "@/components/molecules/BlockHeader/BlockHeader";
+import { DragLabel } from "@/components/molecules/DragLabel/DragLabel";
 import { Feedback } from "@/components/molecules/Feedback/Feedback";
+import { LabelSlot } from "@/components/molecules/LabelSlot/LabelSlot";
 import { Label } from "@/components/molecules/Label/Label";
 import { Logo } from "@/components/molecules/Logo/Logo";
 import { NumberedItem } from "@/components/molecules/NumberedItem/NumberedItem";
@@ -380,6 +382,27 @@ export default function KitPage() {
           </div>
           <div className={styles.componentRow}>
             <Logo />
+          </div>
+        </div>
+
+        <div className={styles.component}>
+          <div className={styles.componentHeader}>
+            <h3 className="t-h4">Метка для перетаскивания и место для нее</h3>
+            <p className="t-small">
+              Figma «Метка / …» и «Место для метки» · в наборе, использована, поставлена, выбрана нажатием, верно, неверно
+            </p>
+          </div>
+          <div className={styles.componentRow}>
+            <DragLabel state="tray">Шум</DragLabel>
+            <DragLabel state="used">Шум</DragLabel>
+            <DragLabel state="placed">Шум</DragLabel>
+            <DragLabel state="tray" selected>
+              Шум
+            </DragLabel>
+            <DragLabel state="correct">Шум</DragLabel>
+            <DragLabel state="wrong">Шум</DragLabel>
+            <LabelSlot aria-label="Место для метки" />
+            <LabelSlot aria-label="Место для метки, подсвечено" active />
           </div>
         </div>
       </section>

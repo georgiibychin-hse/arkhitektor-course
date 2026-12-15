@@ -1,0 +1,85 @@
+/* 32 в высоту, поля 16 по бокам, значок и текст через 8. Рамка рисуется внутрь (inset) */
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 32px;
+  padding: 0 var(--space-16);
+  border-radius: var(--radius-round);
+  white-space: nowrap;
+  cursor: grab;
+  touch-action: none; /* чтобы на тачпаде и экране метку тащили, а не прокручивали страницу */
+  transition: background-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+
+  /* Small accent: 14 / 14 SemiBold */
+  font-size: 14px;
+  line-height: 14px;
+  font-weight: 600;
+}
+
+.label:focus-visible {
+  outline: 2px solid var(--color-dark);
+  outline-offset: 4px;
+}
+
+.icon {
+  font-size: 14px;
+  line-height: 14px;
+}
+
+/* В наборе */
+.tray {
+  background: var(--color-white);
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 1.5px var(--color-dark);
+}
+
+.tray:hover {
+  background: var(--color-surface-pressed);
+}
+
+.tray .icon {
+  color: var(--color-muted);
+}
+
+/* Использована: метка уже на картинке */
+.used {
+  background: var(--color-surface-soft);
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  opacity: 0.7;
+  cursor: default;
+}
+
+/* Поставлена */
+.placed {
+  background: var(--color-dark);
+  color: var(--color-white);
+}
+
+.placed:hover {
+  background: var(--color-dark-hover);
+}
+
+/* Верно — больше не двигается */
+.correct {
+  background: var(--color-success);
+  color: var(--color-white);
+  cursor: default;
+}
+
+/* Неверно */
+.wrong {
+  background: var(--color-error-soft);
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 2px var(--color-error);
+}
+
+.wrong .icon {
+  color: var(--color-error);
+}
+
+/* Выбрана нажатием: двойное кольцо, чтобы было видно и на темной, и на светлой метке */
+.selected {
+  box-shadow: inset 0 0 0 1.5px var(--color-dark), 0 0 0 2px var(--color-white), 0 0 0 4px var(--color-dark);
+}
