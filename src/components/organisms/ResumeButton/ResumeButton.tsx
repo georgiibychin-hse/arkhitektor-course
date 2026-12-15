@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/atoms/Button/Button";
-import { resumeHref, useProgress } from "@/lib/progress";
+import { markReturn, resumeHref, useProgress } from "@/lib/progress";
 
 /*
   Кнопка входа в курс. Сама смотрит в сохраненный прогресс:
@@ -23,7 +23,7 @@ export function ResumeButton({
 }: ResumeButtonProps) {
   const progress = useProgress();
   return (
-    <Button variant={variant} href={resumeHref(progress)}>
+    <Button variant={variant} href={resumeHref(progress)} onClick={progress ? markReturn : undefined}>
       {progress ? continueLabel : startLabel}
     </Button>
   );

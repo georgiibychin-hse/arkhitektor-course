@@ -13,6 +13,7 @@ import {
 import { useEffect, useState } from "react";
 import { Button } from "@/components/atoms/Button/Button";
 import { BlockHeader } from "@/components/molecules/BlockHeader/BlockHeader";
+import { ReturnNote } from "@/components/organisms/ReturnNote/ReturnNote";
 import { Feedback } from "@/components/molecules/Feedback/Feedback";
 import { RoomCard } from "@/components/molecules/RoomCard/RoomCard";
 import { BottomBar } from "@/components/organisms/BottomBar/BottomBar";
@@ -266,6 +267,7 @@ export function Practice2Screen() {
 
           {/* Задание справа */}
           <div className={styles.panel}>
+            <ReturnNote id="lesson1-practice-2" hidden={Boolean(feedback)} />
             <BlockHeader size="h2" level={1} eyebrow={practice.eyebrow} title={practice.title} description={tp(description)} />
 
             {errors === 0 && !done && <p className={`t-small ${styles.muted}`}>{tp(practice.memoHint)}</p>}

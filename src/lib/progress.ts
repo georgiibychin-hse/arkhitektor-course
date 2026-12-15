@@ -84,6 +84,35 @@ export function resetProgress() {
   write(null);
 }
 
+// ---------- возвращение в курс (Р3) ----------
+
+const RETURN_KEY = "arkhitektor-return";
+
+/**
+  Ученик нажал «Продолжить» на главной или карте: запоминаем (до закрытия вкладки),
+  на какой экран он возвращается, чтобы там показать плашку «С возвращением!».
+*/
+export function markReturn() {
+  const p = read();
+  if (!p) return;
+  try {
+    window.sessionStorage.setItem(RETURN_KEY, p.lastScreen);
+  } catch {
+    // хранилище недоступно — просто без плашки
+  }
+}
+
+/** Экран спрашивает: вернулся ли ученик именно сюда? Ответ «да» — один раз, потом метка стирается */
+export function takeReturn(id: ScreenId): boolean {
+  try {
+    if (window.sessionStorage.getItem(RETURN_KEY) !== id) return false;
+    window.sessionStorage.removeItem(RETURN_KEY);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** Куда вести кнопку «Начать» / «Продолжить» */
 export function resumeHref(progress: Progress | null): string {
   return hrefOf(progress?.lastScreen ?? FIRST_STEP);

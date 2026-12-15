@@ -13,6 +13,7 @@ import {
 import { useEffect, useState } from "react";
 import { Button } from "@/components/atoms/Button/Button";
 import { BlockHeader } from "@/components/molecules/BlockHeader/BlockHeader";
+import { ReturnNote } from "@/components/organisms/ReturnNote/ReturnNote";
 import { DragLabel, type DragLabelState } from "@/components/molecules/DragLabel/DragLabel";
 import { Feedback } from "@/components/molecules/Feedback/Feedback";
 import { LabelSlot } from "@/components/molecules/LabelSlot/LabelSlot";
@@ -281,6 +282,7 @@ export function Practice1Screen() {
 
           {/* Задание справа */}
           <div className={styles.panel}>
+            <ReturnNote id="lesson1-practice-1" hidden={Boolean(step) || result === "solved" || result === "revealed"} />
             <BlockHeader
               size="h2"
               level={1}

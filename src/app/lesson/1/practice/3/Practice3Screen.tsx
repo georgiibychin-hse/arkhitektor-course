@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/atoms/Button/Button";
 import { BlockHeader } from "@/components/molecules/BlockHeader/BlockHeader";
+import { ReturnNote } from "@/components/organisms/ReturnNote/ReturnNote";
 import { CheckedItem } from "@/components/molecules/CheckedItem/CheckedItem";
 import { Feedback } from "@/components/molecules/Feedback/Feedback";
 import { SelectZone } from "@/components/molecules/SelectZone/SelectZone";
@@ -164,6 +165,7 @@ export function Practice3Screen() {
 
         {/* Задание справа */}
         <div className={styles.panel}>
+          <ReturnNote id="lesson1-practice-3" hidden={Boolean(feedback)} />
           <BlockHeader size="h2" level={1} eyebrow={practice.eyebrow} title={practice.title} description={tp(description)} />
 
           <div className={styles.search}>

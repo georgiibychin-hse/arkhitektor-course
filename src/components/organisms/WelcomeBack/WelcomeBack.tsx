@@ -7,7 +7,7 @@ import { ConditionItem } from "@/components/molecules/ConditionItem/ConditionIte
 import { ProgressSegment } from "@/components/molecules/ProgressSegment/ProgressSegment";
 import { WELCOME_BACK } from "@/lib/course";
 import { lesson1State } from "@/lib/lesson1Progress";
-import { resumeHref, useProgress } from "@/lib/progress";
+import { markReturn, resumeHref, useProgress } from "@/lib/progress";
 import { hrefOf } from "@/lib/routes";
 import { tp } from "@/lib/typograph";
 import styles from "./WelcomeBack.module.css";
@@ -85,7 +85,7 @@ export function WelcomeBack() {
           <Button href={hrefOf("map")}>{WELCOME_BACK.map}</Button>
         ) : (
           <>
-            <Button href={resumeHref(progress)}>{WELCOME_BACK.resume}</Button>
+            <Button href={resumeHref(progress)} onClick={markReturn}>{WELCOME_BACK.resume}</Button>
             <Button variant="secondary" href={hrefOf("map")}>
               {WELCOME_BACK.map}
             </Button>

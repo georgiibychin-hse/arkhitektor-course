@@ -4,6 +4,7 @@ import { Button } from "@/components/atoms/Button/Button";
 import { AnswerOption, type AnswerState } from "@/components/molecules/AnswerOption/AnswerOption";
 import { AttemptDots } from "@/components/molecules/AttemptDots/AttemptDots";
 import { BlockHeader } from "@/components/molecules/BlockHeader/BlockHeader";
+import { ReturnNote } from "@/components/organisms/ReturnNote/ReturnNote";
 import { Feedback } from "@/components/molecules/Feedback/Feedback";
 import { BottomBar } from "@/components/organisms/BottomBar/BottomBar";
 import { LessonHeader } from "@/components/organisms/LessonHeader/LessonHeader";
@@ -97,6 +98,8 @@ export function Practice4Screen() {
         />
 
         <div className={styles.panel}>
+
+          <ReturnNote id="lesson1-practice-4" hidden={Boolean(feedback)} />
           <BlockHeader size="h2" level={1} eyebrow={practice.eyebrow} title={practice.title} description={tp(practice.description)} />
 
           <AttemptDots current={current} used={errors} total={practice.attempts} />

@@ -42,7 +42,7 @@ export function Button({
   // Ссылка-кнопка (неактивной ссылка не бывает: если disabled, рисуем обычную кнопку)
   if (href && !disabled) {
     return (
-      <Link href={href} className={classes}>
+      <Link href={href} className={classes} onClick={onClick}>
         {children}
       </Link>
     );

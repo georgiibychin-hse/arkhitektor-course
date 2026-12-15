@@ -8,7 +8,7 @@ import { LetterPopup } from "@/components/organisms/LetterPopup/LetterPopup";
 import { Modal } from "@/components/organisms/Modal/Modal";
 import { COURSE_TITLE } from "@/lib/content";
 import { MAP } from "@/lib/course";
-import { resetProgress, resumeHref, useProgress } from "@/lib/progress";
+import { markReturn, resetProgress, resumeHref, useProgress } from "@/lib/progress";
 import { tp } from "@/lib/typograph";
 import styles from "./MapHeader.module.css";
 
@@ -55,7 +55,7 @@ export function MapHeader({ action = "letter", currentStep = "Место" }: Map
             {MAP.letter}
           </Button>
         ) : (
-          <Button variant="secondary" href={resumeHref(progress)}>
+          <Button variant="secondary" href={resumeHref(progress)} onClick={markReturn}>
             {MAP.resume}
           </Button>
         )}

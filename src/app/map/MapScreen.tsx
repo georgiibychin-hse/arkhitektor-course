@@ -9,7 +9,7 @@ import { ProjectProgress } from "@/components/organisms/ProjectProgress/ProjectP
 import { FlowScreen } from "@/components/templates/FlowScreen/FlowScreen";
 import { LESSONS, MAP, type LessonInfo } from "@/lib/course";
 import { lesson1State } from "@/lib/lesson1Progress";
-import { resumeHref, useProgress } from "@/lib/progress";
+import { markReturn, resumeHref, useProgress } from "@/lib/progress";
 import { hrefOf } from "@/lib/routes";
 import { tp } from "@/lib/typograph";
 import styles from "./map.module.css";
@@ -68,7 +68,10 @@ export function MapScreen() {
                   title={title}
                   text={tp(lesson1Started ? `${MAP.stoppedAt}: ${stoppedAt}` : conditionText)}
                   action={
-                    <Button href={lesson1Started ? resumeHref(progress) : hrefOf("lesson1-task")}>
+                    <Button
+                      href={lesson1Started ? resumeHref(progress) : hrefOf("lesson1-task")}
+                      onClick={lesson1Started ? markReturn : undefined}
+                    >
                       {lesson1Started ? MAP.resume : MAP.start}
                     </Button>
                   }
