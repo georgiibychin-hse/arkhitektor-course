@@ -1,0 +1,9 @@
+.dots {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.text {
+  color: var(--color-muted);
+}

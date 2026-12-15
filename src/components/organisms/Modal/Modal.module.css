@@ -1,0 +1,32 @@
+/* Окно: 560, поля 40, скругление 16, мягкая тень — как в Figma */
+.modal {
+  width: 560px;
+  max-width: calc(100vw - var(--space-48));
+  max-height: calc(100vh - var(--space-48));
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-16);
+  background: var(--color-white);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+  color: var(--color-ink);
+}
+
+.modal[open] {
+  animation: appear 0.2s ease-out;
+}
+
+.modal::backdrop {
+  background: rgba(18, 18, 18, 0.48);
+  animation: appear 0.2s ease-out;
+}
+
+.inner {
+  padding: var(--space-40);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

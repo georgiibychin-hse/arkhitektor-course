@@ -1,0 +1,10 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-16);
+  height: var(--lesson-footer-height);
+  padding: 0 var(--page-side);
+  background: var(--color-white);
+  box-shadow: 0 -1px 0 var(--color-border);
+}
