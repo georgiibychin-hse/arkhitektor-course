@@ -1,17 +1,18 @@
 /*
-  В Figma высота шапки 149: поля 24 + распорка высотой 100 + 24 + линия 1.
-  Перенесено как есть — см. вопрос Георгию: вероятно, распорка 100 случайная,
-  и шапка должна быть 24 + 40 + 24 = 88 (+1 линия). Правится одной строкой min-height.
+  Высота 88: поля 24 + кнопка 40 + 24.
+  В Figma 149 из-за случайной распорки высотой 100 — по решению Георгия сделано 88.
+  Нижняя линия 1 px рисуется тенью снаружи, поэтому не добавляет к высоте.
 */
 .header {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-16);
-  min-height: 149px;
   padding: var(--space-24) var(--page-side);
   background: var(--color-white);
-  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 1px 0 var(--color-border);
 }
 
 .right {
