@@ -11,6 +11,7 @@ import styles from "./BlockHeader.module.css";
     eyebrowStyle="text"  — просто серый текст Small accent, как в секциях главной.
   Пояснение под заголовком меняет стиль вслед за размером:
     h1 → Lead, h2 → Body, h3 → Body accent (как в Figma).
+    Если в макете иначе — descriptionStyle задает стиль пояснения явно.
   level — какой это заголовок для браузера и экранного диктора (h1…h3);
   на странице ровно один h1.
 
@@ -24,6 +25,7 @@ type BlockHeaderProps = {
   eyebrow?: string;
   eyebrowStyle?: "label" | "text";
   description?: ReactNode;
+  descriptionStyle?: keyof typeof descriptionClassByStyle;
   size?: "display" | "h1" | "h2" | "h3";
   level?: 1 | 2 | 3;
   className?: string;
@@ -34,6 +36,12 @@ const titleClass = {
   h1: "t-h1",
   h2: "t-h2",
   h3: "t-h3",
+} as const;
+
+const descriptionClassByStyle = {
+  lead: "t-lead",
+  body: "t-body",
+  "body-accent": "t-body-accent",
 } as const;
 
 const descriptionClass = {
@@ -48,11 +56,13 @@ export function BlockHeader({
   eyebrow,
   eyebrowStyle = "label",
   description,
+  descriptionStyle,
   size = "h1",
   level = 2,
   className,
 }: BlockHeaderProps) {
   const Heading = `h${level}` as const;
+  const descriptionCls = descriptionStyle ? descriptionClassByStyle[descriptionStyle] : descriptionClass[size];
   return (
     <div className={[styles.header, className].filter(Boolean).join(" ")}>
       {eyebrow &&
@@ -64,8 +74,8 @@ export function BlockHeader({
       <Heading className={`${titleClass[size]} ${styles.title}`}>{title}</Heading>
       {description && (
         <p
-          className={`${descriptionClass[size]} ${
-            size === "h3" ? styles.descriptionStrong : styles.description
+          className={`${descriptionCls} ${
+            descriptionCls === "t-body-accent" ? styles.descriptionStrong : styles.description
           }`}
         >
           {description}

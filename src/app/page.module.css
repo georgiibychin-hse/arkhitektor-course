@@ -1,0 +1,269 @@
+/* Главная (Figma 725:9685). Ширина макета 1440, поля по бокам 120 → колонка 1200. */
+
+/* ---------- общее ---------- */
+
+.section {
+  padding: var(--space-96) var(--page-side);
+}
+
+.grey {
+  background: var(--color-surface-soft);
+}
+
+/* Заголовок блока → содержимое: 40 */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-40);
+}
+
+.muted {
+  color: var(--color-muted);
+}
+
+.textColor {
+  color: var(--color-text);
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.half {
+  width: 592px;
+  flex-shrink: 0;
+}
+
+/* Окошко с иллюстрацией: иллюстрация заполняет его, лишнее обрезается (как в Figma) */
+.imageBox {
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--radius-16);
+  background: var(--color-illustration-bg);
+}
+
+.illustration {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Hero ---------- */
+
+.heroRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-24);
+}
+
+.heroText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-24);
+}
+
+/* Шапка и подзаголовок: 16 */
+.heroHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.labels {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  gap: var(--space-24);
+}
+
+.trust {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+/* Место под логотип архшколы — пока серый квадрат, как в Figma */
+.schoolLogo {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-4);
+  background: var(--color-border);
+}
+
+.heroImage {
+  width: 592px;
+  height: 520px;
+}
+
+/* ---------- Попробуй сразу ---------- */
+
+.questionRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-24);
+}
+
+.photoPlaceholder {
+  width: 592px;
+  height: 420px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-16);
+  background: var(--color-placeholder);
+  text-align: center;
+}
+
+/* ---------- Что ты сделаешь ---------- */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-24);
+}
+
+.final {
+  display: flex;
+  align-items: center;
+  gap: var(--space-32);
+  padding: var(--space-32) var(--space-40);
+  border-radius: var(--radius-16);
+  background: var(--color-surface-soft);
+}
+
+.finalImage {
+  width: 280px;
+  height: 180px;
+}
+
+/* ---------- Как это устроено и для кого ---------- */
+
+.twoColumns {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-24);
+}
+
+.howItWorks {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.forWhom {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-32) var(--space-40);
+  border-radius: var(--radius-16);
+  background: var(--color-white);
+}
+
+/* ---------- Архшкола ---------- */
+
+.schoolRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-24);
+}
+
+.schoolImage {
+  width: 592px;
+  height: 400px;
+}
+
+.schoolText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-24);
+}
+
+.schoolContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+/* ---------- Родителям ---------- */
+
+/*
+  В Figma у блока нет нижнего поля, и плашка вплотную прилипает к темному блоку.
+  По правилу «верхнее поле = нижнему» добавлено 96 снизу.
+*/
+.parentsSection {
+  padding: 0 var(--page-side) var(--space-96);
+}
+
+.parents {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-40);
+  padding: var(--space-32);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-16);
+}
+
+.parentsTitle {
+  flex-shrink: 0;
+  color: var(--color-ink);
+}
+
+/* ---------- Финальный призыв ---------- */
+
+/* В Figma заголовок прижат влево, а кнопка по центру — здесь все по центру */
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-24);
+  padding: var(--space-96) var(--page-side);
+  background: var(--color-dark);
+  text-align: center;
+}
+
+.ctaHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.onDark {
+  color: var(--color-white);
+}
+
+.onDarkMuted {
+  color: var(--color-on-dark-muted);
+}
+
+/* ---------- Подвал ---------- */
+
+.footer {
+  display: flex;
+  gap: var(--space-40);
+  padding: var(--space-40) var(--page-side);
+  background: var(--color-surface-soft);
+}
+
+.footerColumn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}

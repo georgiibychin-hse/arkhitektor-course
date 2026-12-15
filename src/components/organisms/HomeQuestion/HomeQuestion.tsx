@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/atoms/Button/Button";
 import { AnswerOption, type AnswerState } from "@/components/molecules/AnswerOption/AnswerOption";
 import { Feedback } from "@/components/molecules/Feedback/Feedback";
+import { resumeHref, useProgress } from "@/lib/progress";
 import styles from "./HomeQuestion.module.css";
 
 /*
@@ -27,7 +28,8 @@ export type QuestionOption = {
 
 type HomeQuestionProps = {
   options: QuestionOption[];
-  continueHref: string;
+  /** Куда ведет кнопка под откликом. По умолчанию — туда, где ученик остановился */
+  continueHref?: string;
   continueLabel?: string;
 };
 
@@ -39,6 +41,7 @@ const captions = {
 
 export function HomeQuestion({ options, continueHref, continueLabel = "Продолжить в курсе" }: HomeQuestionProps) {
   const [chosen, setChosen] = useState<number | null>(null);
+  const progress = useProgress();
   const chosenOption = chosen === null ? null : options[chosen];
   const status = chosenOption === null ? "before" : chosenOption.correct ? "correct" : "wrong";
 
@@ -69,7 +72,7 @@ export function HomeQuestion({ options, continueHref, continueLabel = "Прод�
           >
             {chosenOption.feedback}
           </Feedback>
-          <Button href={continueHref}>{continueLabel}</Button>
+          <Button href={continueHref ?? resumeHref(progress)}>{continueLabel}</Button>
         </div>
       )}
     </div>
