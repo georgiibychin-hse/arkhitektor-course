@@ -1,0 +1,63 @@
+/* Общее для всех кнопок: 12 + 16 + 12 = 40 px в высоту */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  padding: var(--space-12) var(--space-24);
+  border-radius: var(--radius-8);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  /* Текстовый стиль Body accent: 16 / 16 SemiBold */
+  font-family: var(--font-onest), sans-serif;
+  font-size: 16px;
+  line-height: 16px;
+  font-weight: 600;
+}
+
+/* Рамка для навигации с клавиатуры (Tab). В Figma ее нет — это правило доступности */
+.button:focus-visible {
+  outline: 2px solid var(--color-dark);
+  outline-offset: 4px;
+}
+
+.button:disabled {
+  cursor: default;
+}
+
+/* ---------- Основная ---------- */
+.primary {
+  background: var(--color-dark);
+  color: var(--color-white);
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--color-dark-hover);
+}
+
+.primary:disabled {
+  background: var(--color-line);
+  color: var(--color-disabled-text-strong);
+}
+
+/*
+  ---------- Вторичная ----------
+  Обводка 1 px рисуется тенью снаружи, поэтому не меняет размер кнопки —
+  как в Figma («обводка вне расчета размера»).
+*/
+.secondary {
+  background: var(--color-white);
+  color: var(--color-ink);
+  box-shadow: 0 0 0 1px var(--color-dark);
+}
+
+.secondary:hover:not(:disabled) {
+  background: var(--color-surface-pressed);
+}
+
+.secondary:disabled {
+  color: var(--color-disabled-text);
+  box-shadow: 0 0 0 1px var(--color-border);
+}

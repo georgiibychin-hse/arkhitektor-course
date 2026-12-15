@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Button } from "@/components/atoms/Button/Button";
 import styles from "./kit.module.css";
 
 export const metadata: Metadata = { title: "Витрина компонентов" };
@@ -104,6 +105,43 @@ export default function KitPage() {
             </div>
           </div>
         ))}
+      </section>
+
+      <section className={styles.section}>
+        <h2 className="t-h3">Атомы</h2>
+
+        <div className={styles.component}>
+          <div className={styles.componentHeader}>
+            <h3 className="t-h4">Кнопка</h3>
+            <p className="t-small">
+              Figma 725:9457 · наведи мышь, чтобы увидеть состояние «Наведение»
+            </p>
+          </div>
+          <div className={styles.componentRow}>
+            <div className={styles.componentCell}>
+              <Button>Кнопка</Button>
+              <p className="t-caption">Основная · обычная</p>
+            </div>
+            <div className={styles.componentCell}>
+              <Button disabled>Кнопка</Button>
+              <p className="t-caption">Основная · неактивна</p>
+            </div>
+            <div className={styles.componentCell}>
+              <Button variant="secondary">Кнопка</Button>
+              <p className="t-caption">Вторичная · обычная</p>
+            </div>
+            <div className={styles.componentCell}>
+              <Button variant="secondary" disabled>
+                Кнопка
+              </Button>
+              <p className="t-caption">Вторичная · неактивна</p>
+            </div>
+            <div className={styles.componentCell}>
+              <Button href="/">Начать</Button>
+              <p className="t-caption">Кнопка-ссылка (ведет на главную)</p>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section className={styles.section}>
