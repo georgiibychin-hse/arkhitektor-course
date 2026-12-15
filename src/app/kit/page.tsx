@@ -9,6 +9,7 @@ import { CheckedItem } from "@/components/molecules/CheckedItem/CheckedItem";
 import { ConditionCheck } from "@/components/molecules/ConditionCheck/ConditionCheck";
 import { ObjectNote } from "@/components/molecules/ObjectNote/ObjectNote";
 import { ObjectTile } from "@/components/molecules/ObjectTile/ObjectTile";
+import { LessonTerms } from "@/components/organisms/LessonTerms/LessonTerms";
 import { DragLabel } from "@/components/molecules/DragLabel/DragLabel";
 import { Feedback } from "@/components/molecules/Feedback/Feedback";
 import { LabelSlot } from "@/components/molecules/LabelSlot/LabelSlot";
@@ -467,6 +468,23 @@ export default function KitPage() {
             <ObjectNote type="fix" title="Как исправить">
               Перенеси двор за дом, к Волге: дом закроет его от шума улицы
             </ObjectNote>
+          </div>
+        </div>
+
+        <div className={styles.component}>
+          <div className={styles.componentHeader}>
+            <h3 className="t-h4">Термины урока</h3>
+            <p className="t-small">Figma «Термин» и «Термины урока 1»: нажми на термин — поменяется определение</p>
+          </div>
+          <div className={styles.componentRow}>
+            <div style={{ width: 412 }}>
+              <LessonTerms
+                terms={[
+                  { term: "Участок", definition: "Земля, на которой стоит здание, и все, что вокруг" },
+                  { term: "Ориентация", definition: "Куда повернуты окна и фасады дома" },
+                ]}
+              />
+            </div>
           </div>
         </div>
       </section>

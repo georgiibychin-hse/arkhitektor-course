@@ -1,0 +1,118 @@
+/* Итог: слева 692 (две картинки по 338 через 16), между колонками 48, справа панель 460 */
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-48);
+}
+
+.result {
+  width: 692px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.compare {
+  display: flex;
+  gap: var(--space-16);
+}
+
+.state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+}
+
+.stateLabel {
+  color: var(--color-muted);
+}
+
+.picture {
+  position: relative;
+  height: 300px;
+  overflow: hidden;
+  border-radius: var(--radius-12);
+  background: var(--color-illustration-bg);
+}
+
+.picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Подпись внизу картинки: поле 16 слева и снизу (в Figma 16 / 12, строка 20) */
+.caption {
+  position: absolute;
+  left: var(--space-16);
+  bottom: var(--space-12);
+  color: var(--color-muted);
+}
+
+.panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+/* Плашки панели: рамка 1, скругление 16, поля 24, внутри 12 */
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-24);
+  border-radius: var(--radius-16);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: 16px;
+}
+
+/* Body accent 16, но строка 24: рядом с «Доработать» текст переносится на две строки */
+.itemText {
+  flex: 1;
+  min-width: 0;
+  line-height: 24px;
+  color: var(--color-ink);
+}
+
+.fix {
+  flex-shrink: 0;
+}
+
+/* Анонс следующего урока: серая плашка, поля 16 / 24 */
+.next {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-16) var(--space-24);
+  border-radius: var(--radius-16);
+  background: var(--color-surface-soft);
+}
+
+.nextText {
+  color: var(--color-text);
+}
