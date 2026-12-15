@@ -1,16 +1,16 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/atoms/Button/Button";
 import { LessonPopup } from "@/components/organisms/LessonPopup/LessonPopup";
 import { MapHeader } from "@/components/organisms/MapHeader/MapHeader";
 import { MapLessonCard } from "@/components/organisms/MapLessonCard/MapLessonCard";
-import { Modal } from "@/components/organisms/Modal/Modal";
+import { ProjectProgress } from "@/components/organisms/ProjectProgress/ProjectProgress";
 import { FlowScreen } from "@/components/templates/FlowScreen/FlowScreen";
 import { LESSONS, MAP, type LessonInfo } from "@/lib/course";
-import { resetProgress, resumeHref, useProgress } from "@/lib/progress";
-import { hrefOf, type ScreenId } from "@/lib/routes";
+import { lesson1State } from "@/lib/lesson1Progress";
+import { resumeHref, useProgress } from "@/lib/progress";
+import { hrefOf } from "@/lib/routes";
 import { tp } from "@/lib/typograph";
 import styles from "./map.module.css";
 
@@ -23,67 +23,23 @@ import styles from "./map.module.css";
   Уроков 2–4 в коде пока нет: «Начать» у урока 2 открывает его поп-ап с описанием.
 */
 
-/** Где ученик остановился в уроке 1 — для подписи «Ты остановился: …» */
-const STOPPED_AT: Partial<Record<ScreenId, string>> = {
-  "lesson1-task": "задание",
-  "lesson1-why": "задание, «Почему так?»",
-  "lesson1-theory": "теория",
-  "lesson1-memo": "теория, памятка",
-  "lesson1-practice-1": "практика, задание 1 из 4",
-  "lesson1-practice-2": "практика, задание 2 из 4",
-  "lesson1-practice-3": "практика, задание 3 из 4",
-  "lesson1-practice-4": "практика, задание 4 из 4",
-  "lesson1-project": "шаг проекта",
-  "lesson1-result": "итог урока",
-};
-
 export function MapScreen() {
-  const router = useRouter();
   const progress = useProgress();
   const [popupLesson, setPopupLesson] = useState<LessonInfo | null>(null);
-  const [restartOpen, setRestartOpen] = useState(false);
 
-  const lesson1Done = progress?.completed.includes("lesson1-result") ?? false;
-  const stoppedAt = progress ? STOPPED_AT[progress.lastScreen] : undefined;
-  const lesson1Started = !lesson1Done && stoppedAt !== undefined;
-  const doneCount = lesson1Done ? 1 : 0;
-  const preview = lesson1Done ? MAP.previewLesson1 : MAP.previewEmpty;
-
-  function restart() {
-    resetProgress();
-    setRestartOpen(false);
-    router.push("/");
-  }
+  const lesson1 = lesson1State(progress);
+  const lesson1Done = lesson1.status === "done";
+  const lesson1Started = lesson1.status === "in-progress";
+  const stoppedAt = lesson1.stoppedAt;
 
   const lessons = LESSONS.slice(0, 4);
   const final = LESSONS[4];
   const currentStep = lesson1Done ? LESSONS[1].title : LESSONS[0].title;
 
   return (
-    <FlowScreen header={<MapHeader onRestart={() => setRestartOpen(true)} currentStep={currentStep} />} footer={null}>
+    <FlowScreen header={<MapHeader currentStep={currentStep} />} footer={null}>
       <div className={styles.row}>
-        {/* Мой проект */}
-        <section className={styles.project}>
-          <h1 className="t-h1">{MAP.title}</h1>
-          <figure className={styles.preview}>
-            <div className={styles.picture}>
-              {/* eslint-disable-next-line @next/next/no-img-element -- иллюстрация из Figma */}
-              <img src={preview.image} alt={tp(preview.alt)} width={440} height={320} />
-            </div>
-            <figcaption className={`t-small ${styles.muted}`}>{tp(preview.caption)}</figcaption>
-          </figure>
-          <div className={styles.progress}>
-            <p className="t-body-accent">
-              Пройдено {doneCount} из 4{lesson1Started ? " · урок 1 в процессе" : ""}
-            </p>
-            <div className={styles.bar} aria-hidden="true">
-              {LESSONS.map((l, i) => (
-                <span key={l.label} className={`${styles.segment} ${i < doneCount ? styles.segmentDone : ""}`} />
-              ))}
-            </div>
-            <p className={`t-small ${styles.muted}`}>{MAP.progressNote}</p>
-          </div>
-        </section>
+        <ProjectProgress level={1} />
 
         {/* Уроки */}
         <ol className={styles.lessons} aria-label="Уроки курса">
@@ -143,21 +99,6 @@ export function MapScreen() {
 
       <LessonPopup lesson={popupLesson} onClose={() => setPopupLesson(null)} />
 
-      {/* Поп-ап «Начать заново» (Р4) */}
-      <Modal open={restartOpen} onClose={() => setRestartOpen(false)} label={MAP.restartPopup.title}>
-        <div className={styles.popup}>
-          <div className={styles.popupContent}>
-            <h2 className="t-h2">{MAP.restartPopup.title}</h2>
-            <p className={`t-body ${styles.popupText}`}>{tp(MAP.restartPopup.text)}</p>
-          </div>
-          <div className={styles.popupActions}>
-            <Button variant="secondary" onClick={() => setRestartOpen(false)}>
-              {MAP.restartPopup.cancel}
-            </Button>
-            <Button onClick={restart}>{MAP.restartPopup.confirm}</Button>
-          </div>
-        </div>
-      </Modal>
     </FlowScreen>
   );
 }

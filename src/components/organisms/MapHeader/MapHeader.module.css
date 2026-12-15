@@ -37,3 +37,25 @@
   outline-offset: 4px;
   border-radius: var(--radius-4);
 }
+
+/* Поп-ап «Начать заново»: текст 32 кнопки */
+.popup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+}
+
+.popupContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.popupText {
+  color: var(--color-text);
+}
+
+.popupActions {
+  display: flex;
+  gap: var(--space-16);
+}

@@ -5,6 +5,7 @@ import { Label } from "@/components/molecules/Label/Label";
 import { NumberedItem } from "@/components/molecules/NumberedItem/NumberedItem";
 import { HomeQuestion, type QuestionOption } from "@/components/organisms/HomeQuestion/HomeQuestion";
 import { ResumeButton } from "@/components/organisms/ResumeButton/ResumeButton";
+import { ReturnSwitch } from "@/components/organisms/ReturnSwitch/ReturnSwitch";
 import { SiteHeader } from "@/components/organisms/SiteHeader/SiteHeader";
 import { StepCard } from "@/components/organisms/StepCard/StepCard";
 import { ARCHSCHOOL_URL, COURSE_TITLE, PARTNER_LINE } from "@/lib/content";
@@ -12,7 +13,7 @@ import styles from "./page.module.css";
 
 /*
   Экран 01 «Главная · новый посетитель» (Figma 725:9685).
-  Блоки сверху вниз: шапка → hero → «Попробуй сразу» → «Что ты сделаешь» →
+  Блоки сверху вниз: шапка → hero (у вернувшегося ученика вместо них «С возвращением», Р1) → «Попробуй сразу» → «Что ты сделаешь» →
   «Как это устроено и для кого» → архшкола → «Родителям» → темный призыв → подвал.
   Все кнопки «Начать» сами становятся «Продолжить», если ученик уже был в курсе.
 */
@@ -66,11 +67,11 @@ const howItWorks = [
 export default function Home() {
   return (
     <>
-      <SiteHeader />
-
       <main>
-        {/* Hero */}
-        <section className={styles.section}>
+        <ReturnSwitch>
+          <SiteHeader />
+          {/* Hero */}
+          <section className={styles.section}>
           <div className={styles.heroRow}>
             <div className={styles.heroText}>
               <div className={styles.heroHead}>
@@ -107,7 +108,8 @@ export default function Home() {
               />
             </div>
           </div>
-        </section>
+          </section>
+        </ReturnSwitch>
 
         {/* Попробуй сразу */}
         <section className={`${styles.section} ${styles.grey} ${styles.stack}`}>
