@@ -1,0 +1,84 @@
+/* Практика 1: картинка 616 × 600 (в Figma 618,75), между колонками 48, задание — остальное */
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-48);
+}
+
+.picture {
+  position: relative;
+  width: 616px;
+  height: 600px;
+  flex-shrink: 0;
+  margin: 0;
+  border-radius: var(--radius-16);
+  overflow: hidden;
+  background: var(--color-surface-soft);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/*
+  Место и метка ставятся центром в координаты из данных.
+  Рамка 96 × 40 (как у места «+»): это и есть зона, куда бросают метку.
+  Метка шире рамки просто выходит за нее поровну с двух сторон.
+  Без transform — dnd-kit меряет зоны без учета transform.
+*/
+.slot {
+  position: absolute;
+  width: 96px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+/* Набор меток: метки через 12, переносятся, если не влезают */
+.tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  margin: calc(-1 * var(--space-8));
+  padding: var(--space-8);
+  border-radius: var(--radius-24);
+  transition: background-color 0.15s ease;
+}
+
+/* Метку с картинки тащат обратно в набор */
+.trayOver {
+  background: var(--color-surface-soft);
+}
+
+/* Отклик и сноска под ним — одна группа */
+.feedback {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.muted {
+  color: var(--color-muted);
+}
+
+/* Метка на старом месте, пока ее тащат */
+.ghost {
+  opacity: 0.3;
+}
+
+/* Метка «в руке» */
+.lifted {
+  cursor: grabbing;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.16));
+}
