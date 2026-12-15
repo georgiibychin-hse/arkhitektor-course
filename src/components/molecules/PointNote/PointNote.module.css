@@ -1,0 +1,30 @@
+.note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 280px;
+  padding: var(--space-16);
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-12);
+  background: var(--color-white);
+  animation: appear 0.15s ease-out;
+}
+
+.title {
+  color: var(--color-ink);
+}
+
+.text {
+  color: var(--color-text);
+}
+
+.source {
+  color: var(--color-muted);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
