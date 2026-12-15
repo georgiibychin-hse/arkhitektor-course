@@ -1,0 +1,50 @@
+/* Практика 3: картинка 656 × 600 (в Figma 656,25), между колонками 48, задание — остальное (496) */
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-48);
+}
+
+.picture {
+  position: relative;
+  width: 656px;
+  height: 600px;
+  flex-shrink: 0;
+  margin: 0;
+  border-radius: var(--radius-16);
+  overflow: hidden;
+  background: var(--color-surface-soft);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+/* Счетчик и найденное — одна группа, через 8 */
+.search {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+}
+
+.muted {
+  color: var(--color-muted);
+}
