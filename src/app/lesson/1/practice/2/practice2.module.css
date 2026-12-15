@@ -1,0 +1,70 @@
+/* Практика 2: слева дом и зоны 704 (в Figma 700), между колонками 48, задание — остальное (448) */
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-48);
+}
+
+.board {
+  width: 704px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+/* «Улица ← твой дом → Волга»: серая плашка 72 (в Figma 70) */
+.scheme {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 72px;
+  border-radius: var(--radius-12);
+  background: var(--color-surface-soft);
+  white-space: pre; /* пробелы вокруг стрелок как в Figma */
+}
+
+/* Две зоны по 344 через 16 */
+.zones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+}
+
+.panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+/* Набор карточек: через 8, переносятся */
+.tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin: calc(-1 * var(--space-8));
+  padding: var(--space-8);
+  border-radius: var(--radius-16);
+  transition: background-color 0.15s ease;
+}
+
+.trayOver {
+  background: var(--color-surface-soft);
+}
+
+.muted {
+  color: var(--color-muted);
+}
+
+/* Карточка на старом месте, пока ее тащат */
+.ghost {
+  opacity: 0.3;
+}
+
+/* Карточка «в руке» */
+.lifted {
+  cursor: grabbing;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.16));
+}
