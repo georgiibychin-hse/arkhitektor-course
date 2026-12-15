@@ -1,0 +1,122 @@
+import type { Metadata } from "next";
+import styles from "./kit.module.css";
+
+export const metadata: Metadata = { title: "Витрина компонентов" };
+
+// Служебная страница: здесь видно всю основу дизайна, чтобы сверять с Figma.
+// Ученики ее не видят — ссылки на нее в курсе нет.
+
+const textStyles = [
+  { cls: "t-display", name: "Display", spec: "48 / 56 · SemiBold" },
+  { cls: "t-h1", name: "H1", spec: "40 / 40 · SemiBold" },
+  { cls: "t-h2", name: "H2", spec: "32 / 32 · SemiBold" },
+  { cls: "t-h3", name: "H3", spec: "24 / 24 · SemiBold" },
+  { cls: "t-h4", name: "H4", spec: "20 / 20 · SemiBold" },
+  { cls: "t-lead", name: "Lead", spec: "20 / 28 · Regular" },
+  { cls: "t-body", name: "Body", spec: "16 / 24 · Regular" },
+  { cls: "t-body-accent", name: "Body accent", spec: "16 / 16 · SemiBold" },
+  { cls: "t-small", name: "Small", spec: "14 / 20 · Regular" },
+  { cls: "t-small-accent", name: "Small accent", spec: "14 / 14 · SemiBold" },
+  { cls: "t-caption", name: "Caption", spec: "12 / 16 · Regular" },
+];
+
+const colorGroups = [
+  {
+    title: "Текст",
+    colors: [
+      ["--color-ink", "#121212", "основной текст"],
+      ["--color-ink-soft", "#282828", "Lead в пунктах"],
+      ["--color-text", "#3d3d3d", "пояснения"],
+      ["--color-muted", "#6b6b6b", "надзаголовки"],
+      ["--color-disabled-text", "#8c8c8c", "неактивное"],
+      ["--color-disabled-text-strong", "#949494", "неактивная кнопка"],
+    ],
+  },
+  {
+    title: "Заливки и линии",
+    colors: [
+      ["--color-white", "#ffffff", "фон"],
+      ["--color-surface-hover", "#fbfbfb", "наведение"],
+      ["--color-surface-soft", "#f5f5f5", "серые секции"],
+      ["--color-surface-pressed", "#f0f0f0", "вторичная · наведение"],
+      ["--color-line", "#e6e6e6", "тонкие рамки"],
+      ["--color-border", "#d1d1d1", "рамки"],
+      ["--color-progress-now", "#7a7a7a", "прогресс · сейчас"],
+      ["--color-dark-hover", "#404040", "основная · наведение"],
+      ["--color-dark", "#1a1a1a", "основная кнопка"],
+    ],
+  },
+  {
+    title: "Обратная связь",
+    colors: [
+      ["--color-success", "#2e9e57", "верно"],
+      ["--color-hint", "#e8b930", "подсказка · рамка"],
+      ["--color-hint-text", "#805e05", "подсказка · текст"],
+      ["--color-error", "#d55252", "ошибка"],
+    ],
+  },
+];
+
+const spaces = [4, 8, 12, 16, 24, 32, 40, 48, 64, 96, 120];
+
+export default function KitPage() {
+  return (
+    <main className={styles.page}>
+      <header className={styles.pageHeader}>
+        <p className="t-small-accent">Служебная страница</p>
+        <h1 className="t-h1">Витрина компонентов</h1>
+      </header>
+
+      <section className={styles.section}>
+        <h2 className="t-h3">Текстовые стили</h2>
+        <div className={styles.typeList}>
+          {textStyles.map((s) => (
+            <div key={s.cls} className={styles.typeRow}>
+              <div className={styles.typeMeta}>
+                <p className="t-small-accent">{s.name}</p>
+                <p className="t-caption">{s.spec}</p>
+              </div>
+              <p className={s.cls}>Ставим дом на участок</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2 className="t-h3">Цвета</h2>
+        {colorGroups.map((group) => (
+          <div key={group.title} className={styles.colorGroup}>
+            <h3 className="t-small-accent">{group.title}</h3>
+            <div className={styles.colorGrid}>
+              {group.colors.map(([token, hex, role]) => (
+                <div key={token} className={styles.colorCard}>
+                  <div
+                    className={styles.swatch}
+                    style={{ background: `var(${token})` }}
+                  />
+                  <div className={styles.colorText}>
+                    <p className="t-small-accent">{role}</p>
+                    <p className="t-caption">{hex}</p>
+                    <p className="t-caption">{token}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </section>
+
+      <section className={styles.section}>
+        <h2 className="t-h3">Отступы (шаг 8, в мелочах 4)</h2>
+        <div className={styles.spaceList}>
+          {spaces.map((px) => (
+            <div key={px} className={styles.spaceRow}>
+              <p className={`t-small ${styles.spaceLabel}`}>{px}</p>
+              <div className={styles.spaceBar} style={{ width: px }} />
+            </div>
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}

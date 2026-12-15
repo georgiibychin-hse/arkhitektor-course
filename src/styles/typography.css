@@ -1,0 +1,35 @@
+/*
+  11 текстовых стилей из Figma (стили «v3/…»). Других размеров текста в проекте нет.
+  Межстрочные — как в Figma: у заголовков и акцентных стилей 100 %.
+  Использование: <h1 className="t-h1">…</h1>
+*/
+
+.t-display,
+.t-h1,
+.t-h2,
+.t-h3,
+.t-h4,
+.t-lead,
+.t-body,
+.t-body-accent,
+.t-small,
+.t-small-accent,
+.t-caption {
+  font-family: var(--font-onest), sans-serif;
+  letter-spacing: 0;
+}
+
+/* Заголовки — SemiBold */
+.t-display { font-size: 48px; line-height: 56px; font-weight: 600; }
+.t-h1      { font-size: 40px; line-height: 40px; font-weight: 600; }
+.t-h2      { font-size: 32px; line-height: 32px; font-weight: 600; }
+.t-h3      { font-size: 24px; line-height: 24px; font-weight: 600; }
+.t-h4      { font-size: 20px; line-height: 20px; font-weight: 600; }
+
+/* Текст */
+.t-lead         { font-size: 20px; line-height: 28px; font-weight: 400; }
+.t-body         { font-size: 16px; line-height: 24px; font-weight: 400; }
+.t-body-accent  { font-size: 16px; line-height: 16px; font-weight: 600; }
+.t-small        { font-size: 14px; line-height: 20px; font-weight: 400; }
+.t-small-accent { font-size: 14px; line-height: 14px; font-weight: 600; }
+.t-caption      { font-size: 12px; line-height: 16px; font-weight: 400; }
