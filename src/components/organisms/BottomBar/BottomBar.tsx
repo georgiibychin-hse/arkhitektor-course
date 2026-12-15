@@ -2,16 +2,25 @@ import type { ReactNode } from "react";
 import styles from "./BottomBar.module.css";
 
 /*
-  Организм «Нижняя панель» (Figma 725:9817): высота 72, линия сверху,
-  кнопки прижаты вправо с шагом 16.
+  Организм «Нижняя панель» (онбординг 725:9817, «Низ урока» в уроках): высота 72, линия сверху.
+  Кнопки прижаты вправо с шагом 16. note — серая подсказка слева (Small), как в уроках.
 
   Пример:
-    <BottomBar>
-      <Button variant="secondary" href="…">Назад</Button>
+    <BottomBar note="Кнопка станет активной, когда выберешь ответ">
       <Button href="…">Дальше</Button>
     </BottomBar>
 */
 
-export function BottomBar({ children }: { children: ReactNode }) {
-  return <footer className={styles.bar}>{children}</footer>;
+type BottomBarProps = {
+  children: ReactNode;
+  note?: ReactNode;
+};
+
+export function BottomBar({ children, note }: BottomBarProps) {
+  return (
+    <footer className={styles.bar}>
+      {note && <p className={`t-small ${styles.note}`}>{note}</p>}
+      <div className={styles.actions}>{children}</div>
+    </footer>
+  );
 }

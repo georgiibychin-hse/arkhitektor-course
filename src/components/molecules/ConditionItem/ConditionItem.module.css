@@ -18,6 +18,10 @@
   color: var(--color-ink);
 }
 
+.titleMuted {
+  color: var(--color-disabled-text);
+}
+
 .note {
   color: var(--color-muted);
 }

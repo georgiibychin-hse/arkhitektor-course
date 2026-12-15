@@ -10,6 +10,8 @@ import { Label } from "@/components/molecules/Label/Label";
 import { Logo } from "@/components/molecules/Logo/Logo";
 import { NumberedItem } from "@/components/molecules/NumberedItem/NumberedItem";
 import { HomeQuestion } from "@/components/organisms/HomeQuestion/HomeQuestion";
+import { BottomBar } from "@/components/organisms/BottomBar/BottomBar";
+import { LessonHeader } from "@/components/organisms/LessonHeader/LessonHeader";
 import { SiteHeader } from "@/components/organisms/SiteHeader/SiteHeader";
 import { StepCard } from "@/components/organisms/StepCard/StepCard";
 import { Dot } from "@/components/atoms/Dot/Dot";
@@ -392,6 +394,31 @@ export default function KitPage() {
           </div>
           <div className={styles.wide}>
             <SiteHeader />
+          </div>
+        </div>
+
+        <div className={styles.component}>
+          <div className={styles.componentHeader}>
+            <h3 className="t-h4">Шапка урока</h3>
+            <p className="t-small">Figma 730:15333 · этапы «Задание» и «Практика»; «Письмо» открывает поп-ап письма</p>
+          </div>
+          <div className={styles.wide}>
+            <LessonHeader title="Урок 1 · Место" step="Место" stage="Задание" />
+          </div>
+          <div className={styles.wide}>
+            <LessonHeader title="Урок 1 · Место" step="Место" stage="Практика" />
+          </div>
+        </div>
+
+        <div className={styles.component}>
+          <div className={styles.componentHeader}>
+            <h3 className="t-h4">Низ урока</h3>
+            <p className="t-small">Подсказка слева, кнопка справа; высота 72</p>
+          </div>
+          <div className={styles.wide}>
+            <BottomBar note="Кнопка станет активной, когда выберешь ответ">
+              <Button disabled>Посмотреть подробнее</Button>
+            </BottomBar>
           </div>
         </div>
 

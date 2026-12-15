@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/atoms/Button/Button";
 import { ConditionItem } from "@/components/molecules/ConditionItem/ConditionItem";
-import { Label } from "@/components/molecules/Label/Label";
+import { PopupHeader } from "@/components/molecules/PopupHeader/PopupHeader";
 import { Modal } from "@/components/organisms/Modal/Modal";
 import type { LessonInfo } from "@/lib/course";
 import styles from "./LessonPopup.module.css";
@@ -23,15 +23,7 @@ export function LessonPopup({ lesson, onClose }: LessonPopupProps) {
       {lesson && (
         <div className={styles.popup}>
           <div className={styles.content}>
-            <div className={styles.head}>
-              <div className={styles.titleGroup}>
-                <Label>{lesson.popupLabel}</Label>
-                <h2 className={`t-h2 ${styles.title}`}>{lesson.title}</h2>
-              </div>
-              <button type="button" className={styles.close} onClick={onClose} aria-label="Закрыть">
-                ✕
-              </button>
-            </div>
+            <PopupHeader label={lesson.popupLabel} title={lesson.title} onClose={onClose} />
             {lesson.sections.map((section) => (
               <div key={section.title} className={styles.section}>
                 <p className={`t-small-accent ${styles.muted}`}>{section.title}</p>

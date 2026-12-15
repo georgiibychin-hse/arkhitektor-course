@@ -8,6 +8,8 @@ import styles from "./Modal.module.css";
   Построен на встроенном в браузер <dialog>: он сам держит фокус внутри окна
   и закрывается клавишей Esc. Закрыть можно и нажатием на затемнение.
 
+  size: normal — 560 (поп-апы уроков), wide — 640 (письмо заказчика).
+
   Пример:
     <Modal open={isOpen} onClose={() => setOpen(false)} label="Урок 1 · Место">…</Modal>
 */
@@ -17,10 +19,11 @@ type ModalProps = {
   onClose: () => void;
   /** Название окна для экранного диктора */
   label: string;
+  size?: "normal" | "wide";
   children: ReactNode;
 };
 
-export function Modal({ open, onClose, label, children }: ModalProps) {
+export function Modal({ open, onClose, label, size = "normal", children }: ModalProps) {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -33,7 +36,7 @@ export function Modal({ open, onClose, label, children }: ModalProps) {
   return (
     <dialog
       ref={ref}
-      className={styles.modal}
+      className={size === "wide" ? `${styles.modal} ${styles.wide}` : styles.modal}
       aria-label={label}
       onClose={onClose}
       onClick={(event) => {

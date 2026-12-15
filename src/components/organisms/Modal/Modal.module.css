@@ -1,4 +1,4 @@
-/* Окно: 560, поля 40, скругление 16, мягкая тень — как в Figma */
+/* Окно: 560 (уроки) или 640 (письмо), поля 40, скругление 16, мягкая тень — как в Figma */
 .modal {
   width: 560px;
   max-width: calc(100vw - var(--space-48));
@@ -10,6 +10,10 @@
   background: var(--color-white);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
   color: var(--color-ink);
+}
+
+.wide {
+  width: 640px;
 }
 
 .modal[open] {

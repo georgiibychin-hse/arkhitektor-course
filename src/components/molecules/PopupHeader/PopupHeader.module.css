@@ -1,0 +1,36 @@
+.head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-16);
+}
+
+.titleGroup {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.title {
+  color: var(--color-ink);
+}
+
+/* Крестик: символ ✕ 20 SemiBold, серый, как в Figma */
+.close {
+  width: 20px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--color-ink);
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--color-dark);
+  outline-offset: 4px;
+  border-radius: var(--radius-4);
+}
