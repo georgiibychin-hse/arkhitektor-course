@@ -1,0 +1,17 @@
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: var(--space-16);
+  border-radius: var(--radius-12);
+  background: var(--color-surface-soft);
+  list-style: none;
+}
+
+/* ✓ на высоте первой строки текста (24) */
+.mark {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  color: var(--color-success);
+}

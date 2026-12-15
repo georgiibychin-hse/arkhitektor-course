@@ -5,10 +5,12 @@ import { Note } from "@/components/atoms/Note/Note";
 import { Radio } from "@/components/atoms/Radio/Radio";
 import { AnswerOption } from "@/components/molecules/AnswerOption/AnswerOption";
 import { BlockHeader } from "@/components/molecules/BlockHeader/BlockHeader";
+import { CheckedItem } from "@/components/molecules/CheckedItem/CheckedItem";
 import { DragLabel } from "@/components/molecules/DragLabel/DragLabel";
 import { Feedback } from "@/components/molecules/Feedback/Feedback";
 import { LabelSlot } from "@/components/molecules/LabelSlot/LabelSlot";
 import { RoomCard } from "@/components/molecules/RoomCard/RoomCard";
+import { SelectZone } from "@/components/molecules/SelectZone/SelectZone";
 import { Label } from "@/components/molecules/Label/Label";
 import { Logo } from "@/components/molecules/Logo/Logo";
 import { NumberedItem } from "@/components/molecules/NumberedItem/NumberedItem";
@@ -421,6 +423,23 @@ export default function KitPage() {
             <RoomCard state="example">Лестница</RoomCard>
             <RoomCard state="correct">Спальня</RoomCard>
             <RoomCard state="wrong">Спальня</RoomCard>
+          </div>
+        </div>
+
+        <div className={styles.component}>
+          <div className={styles.componentHeader}>
+            <h3 className="t-h4">Зона выбора и плашка с отметкой</h3>
+            <p className="t-small">Figma «Зона выбора» (обычная, найдена, мимо) и «Плашка с отметкой / Найдена»</p>
+          </div>
+          <div className={styles.componentRow}>
+            <div style={{ position: "relative", width: 560, height: 96 }}>
+              <SelectZone state="idle" label="Обычная" style={{ left: 0, top: 0, width: 160, height: 96 }} />
+              <SelectZone state="found" label="Найдена" style={{ left: 192, top: 0, width: 160, height: 96 }} />
+              <SelectZone state="miss" label="Мимо" style={{ left: 384, top: 0, width: 176, height: 96 }} />
+            </div>
+            <ul style={{ margin: 0, padding: 0, width: 496 }}>
+              <CheckedItem>Площадка у дороги: во дворе будет шумно</CheckedItem>
+            </ul>
           </div>
         </div>
       </section>
