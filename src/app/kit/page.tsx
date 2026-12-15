@@ -3,6 +3,15 @@ import { ArrowLink } from "@/components/atoms/ArrowLink/ArrowLink";
 import { Button } from "@/components/atoms/Button/Button";
 import { Note } from "@/components/atoms/Note/Note";
 import { Radio } from "@/components/atoms/Radio/Radio";
+import { AnswerOption } from "@/components/molecules/AnswerOption/AnswerOption";
+import { BlockHeader } from "@/components/molecules/BlockHeader/BlockHeader";
+import { Feedback } from "@/components/molecules/Feedback/Feedback";
+import { Label } from "@/components/molecules/Label/Label";
+import { Logo } from "@/components/molecules/Logo/Logo";
+import { NumberedItem } from "@/components/molecules/NumberedItem/NumberedItem";
+import { HomeQuestion } from "@/components/organisms/HomeQuestion/HomeQuestion";
+import { SiteHeader } from "@/components/organisms/SiteHeader/SiteHeader";
+import { StepCard } from "@/components/organisms/StepCard/StepCard";
 import { Dot } from "@/components/atoms/Dot/Dot";
 import { Icon } from "@/components/atoms/Icon/Icon";
 import { NumberBadge } from "@/components/atoms/NumberBadge/NumberBadge";
@@ -293,6 +302,159 @@ export default function KitPage() {
           </div>
           <div className={styles.componentRow}>
             <Note>В прототипе перетаскивание заменено нажатием</Note>
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2 className="t-h3">Молекулы</h2>
+
+        <div className={styles.component}>
+          <div className={styles.componentHeader}>
+            <h3 className="t-h4">Метка</h3>
+            <p className="t-small">Figma 725:9470</p>
+          </div>
+          <div className={styles.componentRow}>
+            <Label>Шаг 1 из 4 · Место</Label>
+            <Label type="accent">Шаг 1 из 4 · Место</Label>
+          </div>
+        </div>
+
+        <div className={styles.component}>
+          <div className={styles.componentHeader}>
+            <h3 className="t-h4">Шапка блока</h3>
+            <p className="t-small">Figma 728:16004 · H1, H2, H3 и вариант с текстовым надзаголовком</p>
+          </div>
+          <div className={styles.componentGrid}>
+            <BlockHeader size="h1" eyebrow="Шаг 1 из 4 · Место" title="Заголовок" description="Пояснение" />
+            <BlockHeader size="h2" eyebrow="Практика · задание 1 из 4" title="Заголовок" description="Пояснение" />
+            <BlockHeader size="h3" eyebrow="Практика · задание 1 из 4" title="Заголовок" description="Пояснение" />
+            <BlockHeader size="h1" eyebrow="Как это устроено" eyebrowStyle="text" title="Как у настоящего архитектора" />
+          </div>
+        </div>
+
+        <div className={styles.component}>
+          <div className={styles.componentHeader}>
+            <h3 className="t-h4">Вариант ответа</h3>
+            <p className="t-small">Figma 725:9477 · наведи на первый — появится состояние «Наведение»</p>
+          </div>
+          <div className={styles.componentColumn}>
+            <AnswerOption>Вариант ответа · обычный</AnswerOption>
+            <AnswerOption state="selected">Вариант ответа · выбран</AnswerOption>
+            <AnswerOption state="correct">Вариант ответа · верно</AnswerOption>
+            <AnswerOption state="wrong">Вариант ответа · неверно</AnswerOption>
+            <AnswerOption state="disabled">Вариант ответа · неактивен</AnswerOption>
+          </div>
+        </div>
+
+        <div className={styles.component}>
+          <div className={styles.componentHeader}>
+            <h3 className="t-h4">Отклик</h3>
+            <p className="t-small">Figma 725:9498</p>
+          </div>
+          <div className={styles.componentColumn}>
+            <Feedback type="hint" title="Подумай еще">Текст отклика в одно-два предложения.</Feedback>
+            <Feedback type="correct" title="Верно">Текст отклика в одно-два предложения.</Feedback>
+            <Feedback type="error" title="Ошибка">Текст отклика в одно-два предложения.</Feedback>
+            <Feedback type="neutral" title="Нейтральный">Текст отклика в одно-два предложения.</Feedback>
+          </div>
+        </div>
+
+        <div className={styles.component}>
+          <div className={styles.componentHeader}>
+            <h3 className="t-h4">Пункт с номером</h3>
+            <p className="t-small">Figma 728:15737</p>
+          </div>
+          <div className={styles.componentColumn}>
+            <NumberedItem number={1}>Задание от заказчика — как у настоящего архитектора</NumberedItem>
+            <NumberedItem number={1} type="dark">Задание от заказчика — как у настоящего архитектора</NumberedItem>
+          </div>
+        </div>
+
+        <div className={styles.component}>
+          <div className={styles.componentHeader}>
+            <h3 className="t-h4">Логотип</h3>
+            <p className="t-small">Figma 728:15951 · ведет на главную</p>
+          </div>
+          <div className={styles.componentRow}>
+            <Logo />
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2 className="t-h3">Организмы</h2>
+
+        <div className={styles.component}>
+          <div className={styles.componentHeader}>
+            <h3 className="t-h4">Шапка главной</h3>
+            <p className="t-small">Figma 731:16007 · кнопка сама пишет «Начать» или «Продолжить»</p>
+          </div>
+          <div className={styles.wide}>
+            <SiteHeader />
+          </div>
+        </div>
+
+        <div className={styles.component}>
+          <div className={styles.componentHeader}>
+            <h3 className="t-h4">Карточка шага v2</h3>
+            <p className="t-small">Figma 725:9623</p>
+          </div>
+          <div className={styles.cardsRow}>
+            <StepCard
+              number="01"
+              title="Место"
+              description="Решишь, как поставить дом на участке: где вид, где шум, где соседи"
+              image="/illustrations/step-1-site.svg"
+            />
+            <StepCard
+              number="02"
+              title="Назначение и план"
+              description="Разложишь вход, лестницу и кафе так, чтобы людям было удобно"
+              image="/illustrations/step-2-plan.svg"
+            />
+            <StepCard
+              number="03"
+              title="Фасад"
+              description="Выберешь окна, витрины и вход"
+              image="/illustrations/step-3-facade.svg"
+            />
+            <StepCard
+              number="04"
+              title="Материал"
+              description="Подберешь материал и цвет в пределах бюджета заказчика"
+              image="/illustrations/step-4-material.svg"
+            />
+          </div>
+        </div>
+
+        <div className={styles.component}>
+          <div className={styles.componentHeader}>
+            <h3 className="t-h4">Вопрос на главной</h3>
+            <p className="t-small">Figma 725:9632 · нажимай варианты: верный — «Чтобы из окон был вид на Волгу»</p>
+          </div>
+          <div style={{ width: 592 }}>
+            <HomeQuestion
+              continueHref="/kit"
+              options={[
+                {
+                  text: "Так красивее",
+                  feedback:
+                    "Красота важна, но угол здесь появился ради вида: дом повернут так, чтобы из окон была видна Волга",
+                },
+                {
+                  text: "Чтобы из окон был вид на Волгу",
+                  correct: true,
+                  feedback:
+                    "Дом повернут так, чтобы из окон была видна Волга. Так рассуждает архитектор: сначала смотрит на место, потом рисует дом",
+                },
+                {
+                  text: "Так меньше шума от дороги",
+                  feedback:
+                    "Шум тоже учитывали, но главное здесь вид: дом повернут так, чтобы из окон была видна Волга",
+                },
+              ]}
+            />
           </div>
         </div>
       </section>

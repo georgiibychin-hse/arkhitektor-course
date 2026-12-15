@@ -1,0 +1,38 @@
+/* Поля 24 со всех сторон, заголовок и текст через 8 */
+.feedback {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: 100%;
+  padding: var(--space-24);
+  border-radius: var(--radius-16);
+  border: 1px solid transparent;
+}
+
+.text {
+  color: var(--color-text);
+}
+
+.hint {
+  background: var(--color-hint-bg);
+  border-color: var(--color-hint);
+}
+.hint .title { color: var(--color-hint-text); }
+
+.correct {
+  background: var(--color-success-bg);
+  border-color: var(--color-success);
+}
+.correct .title { color: var(--color-success); }
+
+.error {
+  background: var(--color-error-bg);
+  border-color: var(--color-error);
+}
+.error .title { color: var(--color-error); }
+
+.neutral {
+  background: var(--color-surface-soft);
+  border-color: var(--color-surface-soft);
+}
+.neutral .title { color: var(--color-ink); }

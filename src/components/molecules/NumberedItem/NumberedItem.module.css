@@ -1,0 +1,16 @@
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-16);
+  min-height: 56px;
+}
+
+.lightText {
+  flex: 1;
+  color: var(--color-ink-soft);
+}
+
+.darkText {
+  flex: 1;
+  color: var(--color-ink);
+}

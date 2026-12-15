@@ -1,0 +1,9 @@
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  white-space: nowrap;
+}
+
+.normal { color: var(--color-muted); }
+.accent { color: var(--color-ink); }

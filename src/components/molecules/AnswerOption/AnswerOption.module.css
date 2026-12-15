@@ -1,0 +1,83 @@
+/*
+  12 + 24 (строка) + 12 = 48. Рамка нарисована тенью внутрь (inset),
+  поэтому 1 px и 2 px не меняют размер.
+*/
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  width: 100%;
+  padding: var(--space-12) var(--space-24);
+  border-radius: var(--radius-16);
+  background: var(--color-white);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.option:focus-visible {
+  outline: 2px solid var(--color-dark);
+  outline-offset: 4px;
+}
+
+/* Текст: Body в обычном, Body accent в выбранных (строка 24, чтобы высота не менялась) */
+.text {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  color: var(--color-ink);
+}
+
+.tag {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* ---------- Обычный и наведение ---------- */
+.normal:hover {
+  background: var(--color-surface-hover);
+  box-shadow: inset 0 0 0 1px var(--color-dark);
+}
+
+/* ---------- Выбран ---------- */
+.selected {
+  box-shadow: inset 0 0 0 2px var(--color-dark);
+  cursor: default;
+}
+
+/* ---------- Верно ---------- */
+.correct {
+  background: var(--color-success-bg);
+  box-shadow: inset 0 0 0 2px var(--color-success);
+  cursor: default;
+}
+
+.correct .tag { color: var(--color-success); }
+
+/* ---------- Неверно (можно выбрать заново другой вариант) ---------- */
+.wrong {
+  background: var(--color-error-bg);
+  box-shadow: inset 0 0 0 2px var(--color-error);
+  cursor: default;
+}
+
+.wrong .tag { color: var(--color-error); }
+
+.selected .text,
+.correct .text,
+.wrong .text {
+  font-weight: 600;
+}
+
+/* ---------- Неактивен ---------- */
+.disabled {
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  cursor: default;
+}
+
+.disabled .text {
+  color: var(--color-disabled-text);
+}
