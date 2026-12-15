@@ -1,0 +1,31 @@
+/* Практика 4: схема 584 × 600 (в Figma 581,25), между колонками 48, задание — остальное (568) */
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-48);
+}
+
+.scheme {
+  display: block;
+  width: 584px;
+  height: 600px;
+  flex-shrink: 0;
+  border-radius: var(--radius-16);
+  background: var(--color-surface-soft);
+  object-fit: cover;
+}
+
+.panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+/* Варианты через 12, как в Figma */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}

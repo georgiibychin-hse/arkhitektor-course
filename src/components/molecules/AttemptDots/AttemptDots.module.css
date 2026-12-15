@@ -1,0 +1,25 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.dots {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-border);
+}
+
+.used {
+  background: var(--color-dark);
+}
+
+.text {
+  color: var(--color-muted);
+}
