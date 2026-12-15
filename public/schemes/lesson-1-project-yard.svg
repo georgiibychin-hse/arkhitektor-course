@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="140.625" viewBox="0 0 300 140.625" fill="none"><g><g>
+<g>
+<g>
+<g clip-path="url(#clip0_320_1138)">
+<g>
+<rect x="141.094" y="92.3438" width="36.5625" height="36.5625" rx="2.34375" fill="#EFEFEF" stroke-width="0.9375" stroke="#8F8F8F" />
+<circle cx="155.156" cy="106.406" r="1.40625" fill="#CDCDCD" />
+<circle cx="162.656" cy="106.406" r="1.40625" fill="#CDCDCD" />
+<circle cx="167.344" cy="113.906" r="1.40625" fill="#CDCDCD" />
+<circle cx="195.938" cy="102.188" r="5.85938" stroke-width="1.40625" stroke="#6B6B6B" />
+<circle cx="216.562" cy="102.188" r="5.85938" stroke-width="1.40625" stroke="#6B6B6B" />
+<path d="M185.625 91.875H226.875" stroke-width="1.875" stroke-linecap="round" stroke="#6B6B6B" />
+<rect x="240.469" y="88.5938" width="14.0625" height="40.3125" rx="7.03125" fill="#E6E6E6" stroke-width="0.9375" stroke="#6B6B6B" />
+<circle cx="271.875" cy="20.625" r="10.7812" fill="#D0D0D0" stroke-width="0.9375" stroke="#A3A3A3" />
+<circle cx="271.875" cy="20.625" r="5.0625" fill="#BDBDBD" />
+<circle cx="112.5" cy="120" r="9.84375" fill="#D0D0D0" stroke-width="0.9375" stroke="#A3A3A3" />
+<circle cx="112.5" cy="120.008" r="4.64062" fill="#BDBDBD" />
+</g>
+</g>
+</g>
+</g>
+</g>
+</g><defs>
+<clipPath id="clip0_320_1138">
+<rect width="300" height="140.625" rx="7.5" fill="white" />
+</clipPath>
+</defs>
+</svg>

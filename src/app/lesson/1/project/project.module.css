@@ -1,0 +1,374 @@
+/*
+  Шаг проекта: участок 656 × 600 (в Figma 656,25) слева, панель 496 справа, между ними 48.
+  Объекты на участке — в масштабе Figma (клетка 18,75), поэтому их размеры не кратны 8:
+  это картинка, а не интерфейс.
+*/
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-48);
+}
+
+/* ---------- Участок ---------- */
+.site {
+  position: relative;
+  width: 656px;
+  height: 600px;
+  flex-shrink: 0;
+  border-radius: var(--radius-16);
+  background: var(--color-surface-soft);
+}
+
+.siteImage {
+  display: block;
+  width: 656px;
+  height: 600px;
+  border-radius: var(--radius-16);
+}
+
+/* Сетка участка: сюда ставятся объекты. Позицию задает код (те же числа, что в lib/project1.ts) */
+.plot {
+  position: absolute;
+}
+
+.plotTarget {
+  cursor: crosshair;
+}
+
+.plotHint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  color: var(--color-muted);
+  pointer-events: none;
+}
+
+/* Обертка-кнопка объекта */
+.object {
+  position: absolute;
+  display: block;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+}
+
+.object:focus-visible,
+.selected {
+  outline: 2px solid var(--color-dark);
+  outline-offset: 2px;
+}
+
+.object_entrance {
+  z-index: 2;
+}
+
+.lifted {
+  opacity: 0.3;
+}
+
+/* Дом: темный прямоугольник с парапетом и окнами гостиных на одной стороне */
+.house {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-4);
+  background: var(--color-dark);
+  color: var(--color-white);
+  text-align: left;
+}
+
+.parapet {
+  position: absolute;
+  inset: 5.625px;
+  border: 1.4px solid #4a4a4a;
+  border-radius: 2px;
+}
+
+.windows {
+  position: absolute;
+  display: flex;
+  gap: 13.125px;
+}
+
+.windowsS { left: 18.75px; bottom: 0; }
+.windowsN { left: 18.75px; top: 0; }
+.windowsW { top: 18.75px; left: 0; flex-direction: column; }
+.windowsE { top: 18.75px; right: 0; flex-direction: column; }
+
+.window {
+  width: 15px;
+  height: 3.75px;
+  background: var(--color-white);
+}
+
+.windowsW .window,
+.windowsE .window {
+  width: 3.75px;
+  height: 15px;
+}
+
+.houseLabel {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+}
+
+.livingLabel {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+}
+
+/* Двор: белый, с площадкой из Figma; нарушение — пунктир */
+.yard {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1.875px solid var(--color-ink);
+  border-radius: var(--radius-8);
+  background: var(--color-white);
+  text-align: left;
+}
+
+.yardDetails {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 300px;
+  height: 141px;
+}
+
+.yardDetailsVertical {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 300px;
+  height: 141px;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.objectLabel {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  color: var(--color-ink);
+}
+
+/* Парковка: серая с разметкой и машинами из Figma */
+.parking {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1.875px solid var(--color-muted);
+  background: #d9d9d9;
+  text-align: left;
+}
+
+.parkingDetails {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Вход: белая полоска у стены дома */
+.entrance {
+  position: absolute;
+  inset: 0;
+  border: 1.875px solid var(--color-ink);
+  background: var(--color-white);
+}
+
+.broken {
+  border-style: dashed;
+}
+
+/* Перетаскиваемый объект под курсором */
+.overlay {
+  position: relative;
+  display: block;
+  opacity: 0.85;
+  cursor: grabbing;
+}
+
+.overlayEntrance {
+  position: relative;
+  display: block;
+  width: 56.25px;
+  height: 15px;
+  cursor: grabbing;
+}
+
+/* «!» у нарушителя: круг 32 (в Figma 30), по нажатию — «Как исправить» */
+.badge {
+  position: absolute;
+  z-index: 4;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: var(--color-white);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 16px;
+  cursor: pointer;
+}
+
+.badgeFix {
+  background: var(--color-hint);
+}
+
+.badge:focus-visible,
+.rotate:focus-visible {
+  outline: 2px solid var(--color-dark);
+  outline-offset: 2px;
+}
+
+.note {
+  position: absolute;
+  z-index: 5;
+}
+
+/* ↻ у выбранного объекта */
+.rotate {
+  position: absolute;
+  z-index: 3;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-white);
+  box-shadow: inset 0 0 0 1px var(--color-dark), 0 4px 12px rgba(0, 0, 0, 0.16);
+  color: var(--color-ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 16px;
+  cursor: pointer;
+}
+
+/* ---------- Панель ---------- */
+.panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.description {
+  color: var(--color-text);
+}
+
+.objects {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.tiles {
+  display: flex;
+  gap: var(--space-8);
+}
+
+/* Панель условий: рамка 1, скругление 16, поля 16 / 24. Между группами 16 (в Figma 8) — по правилу группировки */
+.conditions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-16) var(--space-24);
+  border-radius: var(--radius-16);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+}
+
+.tools {
+  display: flex;
+  gap: var(--space-16);
+}
+
+/* ---------- Поп-апы ---------- */
+.popup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+}
+
+.popupContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.memoList {
+  margin: 0;
+  padding-left: var(--space-24);
+  color: var(--color-text);
+}
+
+.confirmContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.confirmBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.unmet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.unmetItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-16);
+  border-radius: var(--radius-12);
+  background: var(--color-surface-soft);
+}
+
+.confirmText {
+  color: var(--color-text);
+}
+
+.popupActions {
+  display: flex;
+  gap: var(--space-16);
+}
