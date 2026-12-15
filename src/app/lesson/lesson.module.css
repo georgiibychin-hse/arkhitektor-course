@@ -48,3 +48,10 @@
 .muted {
   color: var(--color-muted);
 }
+
+/* 10: памятка по центру свободного места */
+.centered {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

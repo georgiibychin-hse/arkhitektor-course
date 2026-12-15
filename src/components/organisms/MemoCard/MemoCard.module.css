@@ -1,0 +1,27 @@
+.memo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  width: 720px;
+  padding: var(--space-40) var(--space-48);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-24);
+  background: var(--color-white);
+}
+
+.title {
+  color: var(--color-ink);
+}
+
+.rules {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.note {
+  color: var(--color-muted);
+}
