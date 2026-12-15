@@ -1,0 +1,50 @@
+/* Общие раскладки экранов урока (Figma v4, урок 1) */
+
+/* Две колонки: левая 584, между колонками 56, правая — остальное (560) */
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 56px; /* 7 × 8, как в Figma */
+}
+
+.leftColumn {
+  width: 584px;
+  flex-shrink: 0;
+}
+
+.rightColumn {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 05: текст задания — шапка блока 24 условия */
+.taskText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+/* «Условия заказчика на этом шаге:» 12 список */
+.conditions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.conditionsList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+}
+
+.scheme {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.muted {
+  color: var(--color-muted);
+}

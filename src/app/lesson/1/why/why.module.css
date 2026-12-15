@@ -1,0 +1,55 @@
+/*
+  Фото здания 584 × 600 (в Figma 581,25 — округлили до сетки 8;
+  колонка с вопросом стала 560, как схема на экране 05).
+*/
+.photo {
+  position: relative;
+  height: 600px;
+  margin: 0;
+  border-radius: var(--radius-16);
+  background: var(--color-placeholder);
+  overflow: hidden;
+}
+
+.photoCaption {
+  position: absolute;
+  left: var(--space-24);
+  right: var(--space-24);
+  bottom: var(--space-24);
+}
+
+/* До ответа: шапка 24 варианты (шаг 12) */
+.question {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+/* После ответа все плотнее, чтобы поместились отклик и решение: шаг 16, варианты через 8 */
+.answered {
+  gap: var(--space-16);
+}
+
+.answered .options {
+  gap: var(--space-8);
+}
+
+/* «Как решил архитектор»: рамка, поля 12 / 24 */
+.solution {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-12) var(--space-24);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-16);
+}
+
+.solutionText {
+  color: var(--color-ink);
+}
