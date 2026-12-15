@@ -8,6 +8,7 @@ import { BlockHeader } from "@/components/molecules/BlockHeader/BlockHeader";
 import { DragLabel } from "@/components/molecules/DragLabel/DragLabel";
 import { Feedback } from "@/components/molecules/Feedback/Feedback";
 import { LabelSlot } from "@/components/molecules/LabelSlot/LabelSlot";
+import { RoomCard } from "@/components/molecules/RoomCard/RoomCard";
 import { Label } from "@/components/molecules/Label/Label";
 import { Logo } from "@/components/molecules/Logo/Logo";
 import { NumberedItem } from "@/components/molecules/NumberedItem/NumberedItem";
@@ -403,6 +404,23 @@ export default function KitPage() {
             <DragLabel state="wrong">Шум</DragLabel>
             <LabelSlot aria-label="Место для метки" />
             <LabelSlot aria-label="Место для метки, подсвечено" active />
+          </div>
+        </div>
+
+        <div className={styles.component}>
+          <div className={styles.componentHeader}>
+            <h3 className="t-h4">Комната</h3>
+            <p className="t-small">Figma «Комната» · в наборе, выбрана, в зоне, пример, верно, неверно</p>
+          </div>
+          <div className={styles.componentRow}>
+            <RoomCard state="tray">Спальня</RoomCard>
+            <RoomCard state="tray" selected>
+              Спальня
+            </RoomCard>
+            <RoomCard state="placed">Спальня</RoomCard>
+            <RoomCard state="example">Лестница</RoomCard>
+            <RoomCard state="correct">Спальня</RoomCard>
+            <RoomCard state="wrong">Спальня</RoomCard>
           </div>
         </div>
       </section>

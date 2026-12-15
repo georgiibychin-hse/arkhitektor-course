@@ -1,0 +1,49 @@
+/* Поля 16, между шапкой и карточками 16, рамка 1 px пунктиром, скругление 16 */
+.zone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-height: 376px;
+  padding: var(--space-16);
+  border: 1px dashed var(--color-muted);
+  border-radius: var(--radius-16);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.active {
+  background: var(--color-surface-hover);
+  border-color: var(--color-dark);
+  border-style: solid;
+}
+
+/* Название и пояснение — одна группа */
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.muted {
+  color: var(--color-muted);
+}
+
+/* Прозрачная кнопка поверх зоны: видна только рамкой фокуса */
+.place {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.place:focus-visible {
+  outline: 2px solid var(--color-dark);
+  outline-offset: 4px;
+}
