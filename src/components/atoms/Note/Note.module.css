@@ -1,0 +1,11 @@
+/* Caption 12 / 16, серый, значок и текст через 8 */
+.note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-family: var(--font-onest), sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: var(--color-disabled-text);
+}

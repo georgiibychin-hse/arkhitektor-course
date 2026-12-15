@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { ArrowLink } from "@/components/atoms/ArrowLink/ArrowLink";
 import { Button } from "@/components/atoms/Button/Button";
+import { Note } from "@/components/atoms/Note/Note";
+import { Radio } from "@/components/atoms/Radio/Radio";
 import { Dot } from "@/components/atoms/Dot/Dot";
 import { Icon } from "@/components/atoms/Icon/Icon";
 import { NumberBadge } from "@/components/atoms/NumberBadge/NumberBadge";
@@ -237,6 +240,59 @@ export default function KitPage() {
               <NumberBadge size={36} type="dark">1</NumberBadge>
               <p className="t-caption">36 · Темный</p>
             </div>
+          </div>
+        </div>
+
+        <div className={styles.component}>
+          <div className={styles.componentHeader}>
+            <h3 className="t-h4">Радио</h3>
+            <p className="t-small">Figma 726:14130 · состояние передает «Вариант ответа»</p>
+          </div>
+          <div className={styles.componentRow}>
+            {(
+              [
+                ["normal", "Обычный"],
+                ["hover", "Наведение"],
+                ["selected", "Выбран"],
+                ["correct", "Верно"],
+                ["wrong", "Неверно"],
+                ["disabled", "Неактивен"],
+              ] as const
+            ).map(([state, name]) => (
+              <div key={state} className={styles.componentCell}>
+                <Radio state={state} />
+                <p className="t-caption">{name}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className={styles.component}>
+          <div className={styles.componentHeader}>
+            <h3 className="t-h4">Ссылка со стрелкой</h3>
+            <p className="t-small">Figma 726:14167 · наведи мышь — появится подчеркивание</p>
+          </div>
+          <div className={styles.componentRow}>
+            <div className={styles.componentCell}>
+              <ArrowLink href="/kit">Подробнее</ArrowLink>
+              <p className="t-caption">14</p>
+            </div>
+            <div className={styles.componentCell}>
+              <ArrowLink href="/kit" size={16}>
+                Подробнее
+              </ArrowLink>
+              <p className="t-caption">16</p>
+            </div>
+          </div>
+        </div>
+
+        <div className={styles.component}>
+          <div className={styles.componentHeader}>
+            <h3 className="t-h4">Примечание</h3>
+            <p className="t-small">Figma 725:9511</p>
+          </div>
+          <div className={styles.componentRow}>
+            <Note>В прототипе перетаскивание заменено нажатием</Note>
           </div>
         </div>
       </section>

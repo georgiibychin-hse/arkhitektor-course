@@ -1,0 +1,34 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  color: var(--color-ink);
+  font-family: var(--font-onest), sans-serif;
+  font-weight: 600;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+/*
+  Наведения в Figma нет. По правилу из конспекта Горбунова ссылка при наведении
+  должна меняться — добавлено подчеркивание.
+*/
+.link:hover {
+  text-decoration: underline;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--color-dark);
+  outline-offset: 4px;
+  border-radius: var(--radius-4);
+}
+
+.s14 {
+  font-size: 14px;
+  line-height: 14px;
+}
+
+.s16 {
+  font-size: 16px;
+  line-height: 16px;
+}
