@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { Button } from "@/components/atoms/Button/Button";
+import { Dot } from "@/components/atoms/Dot/Dot";
+import { Icon } from "@/components/atoms/Icon/Icon";
+import { NumberBadge } from "@/components/atoms/NumberBadge/NumberBadge";
+import { ProgressBar } from "@/components/atoms/ProgressBar/ProgressBar";
 import styles from "./kit.module.css";
 
 export const metadata: Metadata = { title: "Витрина компонентов" };
@@ -139,6 +143,99 @@ export default function KitPage() {
             <div className={styles.componentCell}>
               <Button href="/">Начать</Button>
               <p className="t-caption">Кнопка-ссылка (ведет на главную)</p>
+            </div>
+          </div>
+        </div>
+
+        <div className={styles.component}>
+          <div className={styles.componentHeader}>
+            <h3 className="t-h4">Значок</h3>
+            <p className="t-small">Figma 726:14117</p>
+          </div>
+          <div className={styles.componentRow}>
+            {(
+              [
+                ["check", "Галочка"],
+                ["cross", "Крест"],
+                ["circle", "Круг"],
+                ["dash", "Тире"],
+              ] as const
+            ).map(([type, name]) => (
+              <div key={type} className={styles.componentCell}>
+                <Icon type={type} />
+                <p className="t-caption">{name}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className={styles.component}>
+          <div className={styles.componentHeader}>
+            <h3 className="t-h4">Точка</h3>
+            <p className="t-small">Figma 726:14137</p>
+          </div>
+          <div className={styles.componentRow}>
+            {(
+              [
+                ["normal", "Обычная"],
+                ["accent", "Акцент"],
+                ["inactive", "Неактивная"],
+              ] as const
+            ).map(([type, name]) => (
+              <div key={type} className={styles.componentCell}>
+                <Dot type={type} />
+                <p className="t-caption">{name}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className={styles.component}>
+          <div className={styles.componentHeader}>
+            <h3 className="t-h4">Полоса</h3>
+            <p className="t-small">Figma 726:14144 · ширина берется от родителя, здесь 120</p>
+          </div>
+          <div className={styles.componentRow}>
+            {(
+              [
+                ["done", "Пройден"],
+                ["current", "Сейчас"],
+                ["ahead", "Впереди"],
+              ] as const
+            ).map(([state, name]) => (
+              <div key={state} className={styles.componentCell} style={{ width: 120 }}>
+                <ProgressBar state={state} />
+                <p className="t-caption">{name}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className={styles.component}>
+          <div className={styles.componentHeader}>
+            <h3 className="t-h4">Номер</h3>
+            <p className="t-small">Figma 726:14160</p>
+          </div>
+          <div className={styles.componentRow}>
+            <div className={styles.componentCell}>
+              <NumberBadge type="outline">1</NumberBadge>
+              <p className="t-caption">28 · Контур</p>
+            </div>
+            <div className={styles.componentCell}>
+              <NumberBadge type="green">1</NumberBadge>
+              <p className="t-caption">28 · Зеленый</p>
+            </div>
+            <div className={styles.componentCell}>
+              <NumberBadge type="dark">1</NumberBadge>
+              <p className="t-caption">28 · Темный</p>
+            </div>
+            <div className={styles.componentCell}>
+              <NumberBadge size={36} type="light">1</NumberBadge>
+              <p className="t-caption">36 · Светлый</p>
+            </div>
+            <div className={styles.componentCell}>
+              <NumberBadge size={36} type="dark">1</NumberBadge>
+              <p className="t-caption">36 · Темный</p>
             </div>
           </div>
         </div>

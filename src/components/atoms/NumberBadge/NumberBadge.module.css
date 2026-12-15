@@ -1,0 +1,54 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: var(--radius-round);
+  font-family: var(--font-onest), sans-serif;
+  font-weight: 600;
+}
+
+/* Размеры. Цифра 14/14 SemiBold (Small accent), у темного 36 — 16/16 (Body accent) */
+.s28 {
+  width: 28px;
+  height: 28px;
+  font-size: 14px;
+  line-height: 14px;
+}
+
+.s36 {
+  width: 36px;
+  height: 36px;
+  font-size: 14px;
+  line-height: 14px;
+}
+
+/* ---------- 28 ---------- */
+.outline28 {
+  border: 1.5px solid var(--color-border); /* толщина 1,5 — как в Figma */
+  color: var(--color-muted);
+}
+
+.green28 {
+  background: var(--color-success);
+  color: var(--color-white);
+}
+
+.dark28 {
+  background: var(--color-dark);
+  color: var(--color-white);
+}
+
+/* ---------- 36 ---------- */
+.light36 {
+  background: var(--color-white);
+  border: 1px solid var(--color-dark);
+  color: var(--color-ink);
+}
+
+.dark36 {
+  background: var(--color-dark);
+  color: var(--color-white);
+  font-size: 16px;
+  line-height: 16px;
+}

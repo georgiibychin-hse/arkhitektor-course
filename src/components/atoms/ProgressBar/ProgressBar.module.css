@@ -1,0 +1,9 @@
+.bar {
+  width: 100%;
+  height: 8px;
+  border-radius: var(--radius-4);
+}
+
+.done    { background: var(--color-dark); }
+.current { background: var(--color-progress-now); }
+.ahead   { background: var(--color-border); }
