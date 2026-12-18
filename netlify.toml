@@ -1,0 +1,10 @@
+# Настройки выкладки на Netlify.
+# Netlify сам узнает Next.js и подключает свой модуль для него; здесь только команда сборки
+# и версия Node.js — та же, что на компьютере Георгия (v24), чтобы сборка вела себя одинаково.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "24"
